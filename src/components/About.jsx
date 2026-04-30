@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { User, MapPin, Briefcase } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { aboutData, personalInfo } from "../data/portfolioData";
 
 export default function About() {
@@ -16,54 +16,64 @@ export default function About() {
           transition={{ duration: 0.5 }}
           className="mb-12"
         >
-          <h2 className="section-title">About</h2>
+          <h2 className="section-title">About Me</h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-[1fr_2fr] gap-10 items-start">
-          {/* Left – Quick Info */}
+        <div className="grid md:grid-cols-[1.5fr_1fr] gap-12 items-start">
+          {/* Left Text Column */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-col gap-6"
           >
-            <div className="space-y-4 text-sm">
-              <div className="flex items-center gap-3 text-secondary-custom">
-                <User size={16} />
-                <span>{personalInfo.name}</span>
-              </div>
-              <div className="flex items-center gap-3 text-secondary-custom">
-                <MapPin size={16} />
-                <span>{personalInfo.location}</span>
-              </div>
-              <div className="flex items-center gap-3 text-secondary-custom">
-                <Briefcase size={16} />
-                <span>Available for work</span>
-              </div>
+            <div className="space-y-4 text-secondary-custom font-inter leading-relaxed text-[15px]">
+              {aboutData.description1 && <p>{aboutData.description1}</p>}
+              {aboutData.description2 && <p>{aboutData.description2}</p>}
+            </div>
+
+            <div className="flex gap-6 mt-8">
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm font-inter-medium text-secondary-custom hover:text-accent-custom transition-colors group"
+              >
+                <FaGithub size={18} className="text-muted-custom group-hover:text-accent-custom transition-colors" />
+                View GitHub
+              </a>
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm font-inter-medium text-secondary-custom hover:text-accent-custom transition-colors group"
+              >
+                <FaLinkedin size={18} className="text-muted-custom group-hover:text-accent-custom transition-colors" />
+                LinkedIn
+              </a>
             </div>
           </motion.div>
 
-          {/* Right – Description */}
+          {/* Right Stats Grid */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex flex-col gap-4 text-secondary-custom leading-relaxed text-sm md:text-base"
+            className="flex flex-col gap-4"
           >
-            {aboutData.map((para, i) => (
-              <p key={i}>{para}</p>
+            {aboutData.stats.map((stat, i) => (
+              <div
+                key={i}
+                className="p-4 rounded-xl border border-custom bg-secondary-custom card-hover flex gap-4 items-center"
+              >
+                <div className="text-2xl shrink-0">{stat.icon}</div>
+                <div>
+                  <h4 className="text-xs font-medium text-muted-custom uppercase tracking-wider mb-0.5 font-montserrat">
+                    {stat.label}
+                  </h4>
+                  <p className="text-sm text-primary-custom font-poppins">{stat.value}</p>
+                </div>
+              </div>
             ))}
-            
-            <div className="flex flex-wrap gap-2 mt-4">
-              {["Full-Stack", "MERN Stack", "Java", "Python", "REST APIs"].map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-1 rounded-md bg-secondary-custom border border-custom text-xs font-medium text-primary-custom"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
           </motion.div>
         </div>
       </div>

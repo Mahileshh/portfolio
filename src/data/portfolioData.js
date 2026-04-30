@@ -19,23 +19,30 @@ export const heroData = {
     "Computer Science and Business Systems Undergraduate passionate about scalable web applications and modern software development.",
 };
 
-export const aboutData = [
-  "Computer Science and Business Systems undergraduate with strong interest in Full-Stack Development and Software Engineering.",
-  "Skilled in Java, Python, and MERN stack technologies with hands-on experience building scalable web applications.",
-  "Seeking an entry-level Software Engineer or Full-Stack Developer role.",
-];
+export const aboutData = {
+  description1: "I am a Computer Science and Business Systems undergraduate with a strong interest in Full Stack Development and Software Engineering. I enjoy building modern, scalable, and user-friendly web applications that solve real-world problems. My experience includes working with technologies such as React.js, Node.js, Express.js, MongoDB, Java, and Python.",
+  //description2: "I focus on clean code, efficiency, and delivering complete end-to-end solutions. My work spans full-stack web applications, RESTful API design, and machine learning integration — always aimed at solving real-world problems elegantly.",
+  stats: [
+    { icon: "🎯", label: "Focus", value: "Clean Code & Efficiency" },
+    { icon: "⚡", label: "Specialty", value: "Full Stack Development" },
+  
+    { icon: "🎓", label: "Degree", value: "B.Tech CSBS (2023–2027)" }
+  ]
+};
 
 export const educationData = [
   {
     degree: "Bachelor of Technology – Computer Science and Business Systems",
     institution: "Bannari Amman Institute of Technology",
-    duration: "2023 – 2027",
+    duration: "2023 - 2027",
+    grade: "CGPA: 7.78",
     icon: "🎓",
   },
   {
-    degree: "Senior Secondary Education",
+    degree: "Higher Secondary (Class 12)",
     institution: "Bannari Amman Public School",
-    duration: "2021 – 2023",
+    duration: "2022 - 2023",
+    grade: "Percentage: 83%",
     icon: "🏫",
   },
 ];
@@ -62,6 +69,19 @@ export const skillsData = {
     skills: ["Git", "GitHub", "REST APIs", "Axios"],
   },
 };
+
+export const certificationsData = [
+  {
+    title: "Joy of Computing using Python",
+    issuer: "NPTEL",
+    badge: "Elite + Gold Medal",
+  },
+  {
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco",
+    badge: "Verified Certificate",
+  }
+];
 
 export const projectsData = [
   {

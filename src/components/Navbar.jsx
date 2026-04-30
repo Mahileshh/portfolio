@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const navLinks = ["Home", "About", "Skills", "Projects", "Education", "Contact"];
+const navLinks = ["Home", "About", "Skills", "Projects", "Education", "Certifications", "Contact"];
 
 export default function Navbar({ darkMode, setDarkMode }) {
   const [open, setOpen] = useState(false);

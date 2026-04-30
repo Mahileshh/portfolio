@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { personalInfo } from "../data/portfolioData";
+import { personalInfo, languagesData } from "../data/portfolioData";
 
 const contactLinks = [
   {
@@ -36,7 +36,7 @@ export default function Contact() {
   const inView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <section id="contact" className="py-24 relative border-t border-custom" ref={ref}>
+    <section id="contact" className="py-20 relative border-t border-custom" ref={ref}>
       <div className="max-w-3xl mx-auto px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -44,7 +44,7 @@ export default function Contact() {
           transition={{ duration: 0.5 }}
           className="mb-12"
         >
-          <h2 className="section-title">Get in Touch</h2>
+          <h2 className="section-title">Contact</h2>
           <p className="text-secondary-custom mt-4 text-sm max-w-lg mx-auto">
             I'm currently looking for new opportunities. Whether you have a question or just want to say hi, feel free to reach out!
           </p>

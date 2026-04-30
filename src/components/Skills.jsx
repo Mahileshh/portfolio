@@ -1,6 +1,29 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { skillsData } from "../data/portfolioData";
+import { 
+  SiJavascript, SiPython, SiHtml5, SiReact, 
+  SiNodedotjs, SiExpress, SiMongodb, SiMysql, 
+  SiGit, SiGithub, SiAxios 
+} from "react-icons/si";
+import { FaJava } from "react-icons/fa";
+import { TbApi } from "react-icons/tb";
+
+const skillIcons = {
+  "Java": FaJava,
+  "Python": SiPython,
+  "JavaScript": SiJavascript,
+  "HTML": SiHtml5,
+  "React.js": SiReact,
+  "Node.js": SiNodedotjs,
+  "Express.js": SiExpress,
+  "MongoDB": SiMongodb,
+  "MySQL": SiMysql,
+  "Git": SiGit,
+  "GitHub": SiGithub,
+  "REST APIs": TbApi,
+  "Axios": SiAxios,
+};
 
 export default function Skills() {
   const ref = useRef(null);
@@ -28,14 +51,18 @@ export default function Skills() {
             >
               <h3 className="text-sm text-primary-custom mb-4 font-poppins">{category}</h3>
               <div className="flex flex-wrap gap-2">
-                {skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-3 py-1.5 rounded-md bg-secondary-custom border border-custom text-xs font-medium text-secondary-custom"
-                  >
-                    {skill}
-                  </span>
-                ))}
+                {skills.map((skill) => {
+                  const Icon = skillIcons[skill];
+                  return (
+                    <span
+                      key={skill}
+                      className="px-3 py-1.5 rounded-md bg-secondary-custom border border-custom text-xs font-medium text-secondary-custom flex items-center gap-1.5"
+                    >
+                      {Icon && <Icon size={14} />}
+                      {skill}
+                    </span>
+                  );
+                })}
               </div>
             </motion.div>
           ))}

@@ -1,6 +1,7 @@
  import { motion } from "framer-motion";
 import { ArrowDown, Download, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { TypeAnimation } from "react-type-animation";
 import { heroData, personalInfo } from "../data/portfolioData";
 
 export default function Hero() {
@@ -31,9 +32,16 @@ export default function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl md:text-6xl tracking-tight text-primary-custom mb-4 font-poppins"
+          className="text-4xl md:text-6xl tracking-tight text-primary-custom mb-4 font-poppins min-h-[1.2em]"
         >
-          Mahilesh A
+          Hi, I'm{" "}
+          <TypeAnimation
+            sequence={["Mahilesh.", 1000]}
+            wrapper="span"
+            speed={50}
+            className="text-accent-custom"
+            cursor={true}
+          />
         </motion.h1>
 
         {/* Role */}
@@ -41,9 +49,9 @@ export default function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-xl md:text-2xl text-secondary-custom mb-6 font-montserrat"
+          className="text-xl md:text-3xl text-secondary-custom mb-6 font-montserrat"
         >
-          Full Stack Developer
+          A <span className="text-gradient font-bold">Full Stack Developer</span> building scalable web apps.
         </motion.h2>
 
         {/* Subtitle */}
@@ -51,9 +59,9 @@ export default function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-base text-muted-custom max-w-2xl mb-10 leading-relaxed"
+          className="text-base md:text-lg text-muted-custom max-w-2xl mb-10 leading-relaxed"
         >
-          {heroData.subtitle}
+          I specialize in the MERN stack to engineer responsive, user-centric applications that solve real-world problems. Currently seeking entry-level Software Engineering roles.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -73,9 +81,9 @@ export default function Hero() {
           <a
             href="/resume.pdf"
             download="Mahilesh_Resume.pdf"
-            className="btn-outline px-6 py-2.5 rounded-md font-medium text-sm flex items-center gap-2"
+            className="text-sm font-medium text-secondary-custom hover:text-accent-custom transition-colors flex items-center gap-2 px-4 py-2.5"
           >
-            Resume <Download size={14} />
+            <Download size={14} /> Resume
           </a>
         </motion.div>
 

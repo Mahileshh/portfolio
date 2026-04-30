@@ -34,9 +34,14 @@ export default function Education() {
                 <h3 className="text-primary-custom text-base mb-1 font-poppins">
                   {edu.degree}
                 </h3>
-                <p className="text-secondary-custom text-sm font-montserrat">
+                <p className="text-secondary-custom text-sm font-montserrat mb-2">
                   {edu.institution}
                 </p>
+                {edu.grade && (
+                  <span className="text-xs font-medium px-2 py-0.5 rounded-md border border-custom bg-secondary-custom text-accent-custom mono">
+                    {edu.grade}
+                  </span>
+                )}
               </div>
             </motion.div>
           ))}
